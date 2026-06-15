@@ -1,0 +1,23 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Environment Variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+.pytest_cache/
+
+# ChromaDB
+backend/app/ai/chroma_data/
+
+# OS Files
+.DS_Store
+Thumbs.db
