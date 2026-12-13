@@ -1,14 +1,15 @@
-from fastapi import APIRouter, Request, BackgroundTasks
+from typing import Any, Dict
+from fastapi import APIRouter
 from app.services.platforms.telegram_bot import telegram_bot_service
 
 router = APIRouter()
 
+
 @router.post("/webhook")
-async def telegram_webhook(request: Request, background_tasks: BackgroundTasks):
+async def telegram_webhook(update: Dict[str, Any]):
     """
-    Webhook endpoint for Telegram.
-    We process the update in the background to return a fast 200 OK to Telegram.
+    Webhook endpoint for Telegram updates.
+    Processes the message through the unified AI + FAQ pipeline and returns the result.
     """
-    update = await request.json()
-    background_tasks.add_task(telegram_bot_service.process_update, update)
-    return {"status": "ok"}
+    result = await telegram_bot_service.process_update(update, send_outbound=True)
+    return result
