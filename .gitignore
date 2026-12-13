@@ -15,8 +15,13 @@ env/
 .venv/
 .pytest_cache/
 
-# ChromaDB
-backend/app/ai/chroma_data/
+# Local SQLite database
+*.db
+*.sqlite3
+
+# Local ChromaDB vector persistence
+chroma_db/
+test_chroma_db/
 
 # OS Files
 .DS_Store
