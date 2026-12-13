@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+﻿name: CI/CD Pipeline
 
 on:
   push:
@@ -34,6 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Build Docker Images
-        run: docker-compose build
-      - name: Push to Registry / Deploy
-        run: echo "Deployment script to push to ECR/GCR and update ECS/GKE goes here."
+        run: docker compose build
+        env:
+          POSTGRES_PASSWORD: ci-build-only-not-for-deployment
+          SECRET_KEY: ci-build-only-secret-key-not-for-deployment-123456
+      - name: Deployment Status
+        run: echo "Docker images built successfully. Actual deployment is not configured."
